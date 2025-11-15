@@ -1,0 +1,28 @@
+---------ex2--------------
+
+-------docker container---
+
+mkdir docker-demo
+
+cd docker-demo
+
+
+----index.html----
+<h1>Hello from Docker!</h1>
+
+
+----Dockerfile----
+
+FROM nginx
+
+COPY index.html /usr/share/nginx/html/index.html
+
+----Build Docker Image----
+
+docker build -t myweb:v1 .
+
+----Run Docker Container----
+
+docker run -d -p 8080:80 myweb:v1
+
+Open browser → http://localhost:8080
